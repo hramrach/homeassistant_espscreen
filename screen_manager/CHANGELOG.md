@@ -1,3 +1,6 @@
+## Unreleased
+- **A new board, experimental: the Espressif ESP32-S3-BOX-3**, a 2.4-inch ESP32-S3 board with 320 x 240 glass, GT911 touch, a dimmable backlight and 16 MB PSRAM, as a screen only. Choose it under New screen, as Espressif.
+
 ## 0.4.140 (firmware 0.88.0)
 - **The Dock always marks the page you are looking at.** With the Dock always under your tiles, it could mark another page, or two or three at once, after the page changed by itself, from an automation or with a swipe. It happened on screens with a page that is drawn to the edges of the glass, such as a media player over the whole page. Update your screens to get this.
 
