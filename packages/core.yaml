@@ -1199,6 +1199,7 @@ globals:
 # (min_version) knows; 2026.7+ reads it as `platform: file`.
 image:
   - id: tessera_mark
+    platform: file
     file: "${FONT_DIR}/tessera-mark.png"
     type: RGB565
     transparency: alpha_channel
@@ -1206,6 +1207,7 @@ image:
   # The home key at the far left of the top bar (firmware 0.10.0+): the same mark as tall as the house that stood there
   # before, a house of Material Design Icons at FONT_ICON_HOME_SIZE (17 of its 24 units), about a kilobyte per board.
   - id: tessera_mark_bar
+    platform: file
     file: "${FONT_DIR}/tessera-mark.png"
     type: RGB565
     transparency: alpha_channel
