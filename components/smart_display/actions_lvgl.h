@@ -1,4 +1,5 @@
 // Actions to Home Assistant: how one goes out, what waits for its answer, and what is said when none comes.
+#include "esphome/core/version.h"
 //
 // A part of the tile renderer. It belongs to runtime_tiles.h's translation unit: it is included there in its place
 // and uses what stands before it there. ESPHome also includes every header of a component on its own (esphome.h):
@@ -74,9 +75,16 @@ inline void tell_unanswered(const std::string &entity) {
   entry.value = api_text::of("tessera_may_this_screen_act");
   request.data.push_back(entry);
   request.call_id = id;
-  const bool sent = esphome::api::global_api_server->send_homeassistant_action(request);
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+  const bool sent =
+#endif
+    esphome::api::global_api_server->send_homeassistant_action(request);
   esphome::api::global_api_server->register_action_response_callback(
-      id, sent, [](const esphome::api::ActionResponse &) { allowed_check.answered(); });
+      id,
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+      sent,
+#endif
+      [](const esphome::api::ActionResponse &) { allowed_check.answered(); });
 }
 
 // Each tick: the card, once per start, when that question stayed unanswered too. The app shows the fix in the editor.
@@ -87,7 +95,11 @@ inline void tell_not_allowed(uint32_t now) {
 }
 
 // Returns whether Home Assistant will answer this one (a free place among the four).
-inline bool watch_call(esphome::api::HomeassistantActionRequest &request, const bool sent, const std::string &entity) {
+inline bool watch_call(esphome::api::HomeassistantActionRequest &request,
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+    const bool sent,
+#endif
+    const std::string &entity) {
   static uint32_t last_id = 0x5C000000u;  // apart from ESPHome's own counter for YAML actions, which starts at 1
   auto slot = std::find_if(watched_calls.begin(), watched_calls.end(), [](const WatchedCall &c) { return c.id == 0; });
   if (slot == watched_calls.end()) return false;
@@ -96,7 +108,11 @@ inline bool watch_call(esphome::api::HomeassistantActionRequest &request, const 
   request.call_id = id;
   const uint64_t session = transfer.lease, revision = transfer.revision;
   esphome::api::global_api_server->register_action_response_callback(
-      id, sent, [id, entity, session, revision](const esphome::api::ActionResponse &answer) {
+      id,
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+      sent,
+#endif
+      [id, entity, session, revision](const esphome::api::ActionResponse &answer) {
         for (auto &c : watched_calls)
           if (c.id == id) c = {};
         if (answer.get_error_message().c_str() != NO_ANSWER) allowed_check.answered();
@@ -208,9 +224,16 @@ inline bool send_action(esphome::api::HomeassistantActionRequest &request, const
     watch_busy();
   }
   bool watched = false;
-  const bool sent = esphome::api::global_api_server->send_homeassistant_action(request);
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+  const bool sent =
+#endif
+    esphome::api::global_api_server->send_homeassistant_action(request);
 #ifdef USE_API_HOMEASSISTANT_ACTION_RESPONSES
-  if (watch) watched = watch_call(request, sent, entity);
+  if (watch) watched = watch_call(request,
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+      sent,
+#endif
+      entity);
 #endif
   log_action(entity);
   return watched;

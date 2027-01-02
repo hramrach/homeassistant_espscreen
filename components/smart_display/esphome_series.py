@@ -10,12 +10,15 @@ same month builds.
 It moves only on purpose, with the Dockerfile's FROM, in a step of ESPHome of its own: tests/test_idf_pins.py fails when
 the two say different months. Pure Python, so the tests read it without ESPHome.
 """
-SERIES = "2026.12"
+SERIES = ["2026.11", "2026.12"]
 
 
 def fits(version):
     """Whether ESPHome `version` (esphome.const.__version__: 2026.11.1, 2026.12.0b1, 2026.12.0-dev) is of SERIES."""
-    return version == SERIES or version.startswith(SERIES + ".")
+    for s in SERIES:
+        if version == s or version.startswith(s + "."):
+            return True
+    return False
 
 
 def refusal(version):

@@ -6,12 +6,17 @@
 #ifdef USE_ESP32
 #include <string>
 
+#include "esphome/core/version.h"
 #include "esphome/core/log.h"
 #include <esp_attr.h>
 #include <esp_memory_utils.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
 #include <freertos/freertos_debug.h>
+#else
+#include <esp_private/freertos_debug.h>
+#endif
 
 namespace loop_record {
 
